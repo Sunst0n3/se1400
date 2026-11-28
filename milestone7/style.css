@@ -56,10 +56,16 @@ h1, h2, p {
 
 
 .nav a{
-font-size: 18px;
-font-weight: 500;
-color: var(--green);
-text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.review-link {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--green);
 }
 
 .hero-bg{
@@ -425,3 +431,168 @@ background-color: var(--cream);
    3. Add a background for the content area the way Home uses .unwind-bg and .review-bg (grid-column: 1 / -1).
    4. Add media query rules for your new classes at 768px and 600px: stack cards in one column on phones.
    5. Check each page at 1400px, 1000px, 540px and 320px. */
+/* ===================== BOOKING PAGE STYLES =====================
+   Every FIX note sits right above the line or rule it's about. Fix them, then delete the note.
+   The three "(in booking.html)" fixes matter most, because they cause most of the layout mess.
+   Rules with no note above them are fine.
+   ================================================================ */
+html{
+  scroll-behavior: smooth;
+}
+.booking_header_bkrnd{
+  grid-column: 1 / -1;
+  grid-row: 2;
+  background-color: var(--hero);
+}
+.booking_header{
+  grid-column: 3 / 7;
+  grid-row: 2;
+  text-align: center;
+  color: var(--green);
+  margin-top: 48px;
+  margin-bottom:  48px;
+}
+.booking_header h1{
+  font-size: 40px;
+  font-weight: 700;
+}
+.booking_header p{
+  font-size: 18px;
+  margin-top: 16px;
+}
+/* FIX (in booking.html, line 49): this rule is right. In the HTML, the class is written ".plans_bkrnd" WITH a dot.
+   The dot only goes in CSS, where it means "this is a class". In the HTML it's just the name, so remove the dot. */
+.plans_bkrnd{
+  grid-column: 1 / -1;
+  grid-row: 3;
+  background-color: var(--green);
+}
+.plans{
+  grid-column: 2 / 8; 
+  grid-row: 3;
+  display: flex;
+  gap: 24px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+.subscribe{
+  flex: 1;
+  background-color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  color: var(--green);
+}
+.subscribe h2{
+  font-size: 24px;
+  font-weight: 600;
+}
+.subscribe p{
+  font-size: 18px;
+  margin-top: 12px;
+}
+.button{
+  background: var(--green);
+  color: var(--buttontext);
+  border: 1px solid var(--buttonborder);
+  border-radius: 8px;
+  padding: 11px 16px;
+  text-decoration: none;
+  margin-top: auto;
+  /* FIX: two things here.
+     1. Add a NEW line, margin-top: auto. In a flex column, an "auto" top margin soaks up all the leftover space
+        above the button, which pushes it to the bottom of the card.
+     2. Change this line back to center. align-self is a different property. It centers the button left to right,
+        and "auto" lets it stretch full width. */
+  align-self: center;
+  /* FIX: "backround" is missing a "g". A misspelled property name inside transition means nothing fades. */
+  transition: background-color 0.2s;
+}
+.button:hover{
+  background-color: var(--cream);
+  color: var(--green);
+}
+.info_bkrnd{
+  grid-column: 1 / -1;
+  grid-row: 4;
+  background-color: var(--cream);
+}
+.info{
+  grid-column: 2/8;
+  grid-row: 4;
+  display: flex;
+  gap: 48px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  color: var(--green);
+}
+.info h2{
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+/* FIX: typo, missing an "r". The HTML class is booking_instructions. Fix it here and on the li rule below. */
+.booking_instructions{
+  flex: 1;
+}
+/* FIX: same typo, booking_instuctions -> booking_instructions. */
+.booking_instructions li{
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.qa{
+  flex: 1;
+}
+details{
+  background-color: var(--green);
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+/* OPTIONAL: cursor: pointer shows the hand when hovering a question. */
+summary{
+  padding: 16px;
+  font-weight: 600;
+  font-size: 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+details p{
+  padding: 0 16px 16px;
+}
+/* FIX: this should be ".info img", not ".info". Right now it shrinks the whole row 4 wrapper to 200px instead of the image. */
+.info img{
+  max-width: 200px;
+  align-self: center;
+}
+@media(max-width: 768px){
+  .booking_header{
+    grid-column: 2 / 8;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .booking_header h1{
+    font-size: 32px;
+  }
+  .plans{
+    flex-direction: column;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .info{
+    flex-direction: column;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+@media(max-width: 600px){
+  .booking_header h1{
+    font-size: 28px;
+  }
+  .info h2{
+  /* FIX: "h2" isn't a size. Use a number like 28px. */
+  font-size: 28px;    
+  }
+  .info img{
+    align-self: center;
+  }
+}
