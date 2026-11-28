@@ -1,9 +1,7 @@
 /* TODO Milestone 7: the subpages share this stylesheet. Keep the same colors, fonts and grid so they match Home.
    Subpages should not have the big hero banner, so don't reuse the hero section on them.
-   Put the styles for new subpage content at the end of this file, and check each new page at 1400px, 1000px, 540px and 320px.
-   Bring over your Milestone 6 fixes here too (TODOs 1-4 in milestone6/style.css). */
-
-
+   Put the styles for new subpage content at the end of this file (look for "BUILD HERE" at the bottom), and check each new page at 1400px, 1000px, 540px and 320px.
+   Your Milestone 6 fixes are already in this file (wider side columns, stacked menu, 44px phone links, hidden phone logo, wrapping footer). */
 :root{
   --green: rgba(51, 74, 59, 1);
   --cream: rgba(255, 249, 225, 1);
@@ -17,7 +15,7 @@
 margin: 0;
 display: grid;
 font-family: "Inter", sans-serif;
-grid-template-columns: minmax(16px, 1fr) repeat(6, minmax(0, 175px)) minmax(16px, 1fr);
+grid-template-columns: minmax(32px, 1fr) repeat(6, minmax(0, 175px)) minmax(32px, 1fr);
 }
 
 header, main, footer {
@@ -333,7 +331,8 @@ background-color: var(--cream);
   }
   .nav{
     grid-column: 4 / 8;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-end;
     gap: 8px 20px;
     align-content: center;
   }
@@ -374,14 +373,32 @@ background-color: var(--cream);
   }
 }
 @media(max-width: 600px){
+  .logo{
+    display: none;
+  }
+
   .nav{
     flex-direction: column;
     align-items: flex-end;
+    grid-column: 2/8;
     gap: 8px;
     padding-top: 16px;
     padding-bottom: 16px;
     flex-wrap: nowrap;
   }
+
+  .nav a{
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .right p{
+    overflow-wrap: anywhere;
+  }
+
+
   .left, .right{
     grid-column: 2 / 8;
     min-height: 0;
@@ -400,3 +417,11 @@ background-color: var(--cream);
   }
   
 }
+/* TODO Milestone 7: BUILD HERE. Styles for the subpages (booking, merch, reviews, games) go below this line.
+   1. Give each page's main content a grid spot: grid-column: 2 / 8; and grid-row: 2, 3 or 4.
+      The footer is locked to row 5 (row 6 and 7 on smaller screens), so keep subpage content in rows 2-4.
+   2. Make one shared "card" style (for plans, products, reviews and games) and reuse it on every page,
+      so the pages match. Reuse the --green and --cream colors and the Inter font.
+   3. Add a background for the content area the way Home uses .unwind-bg and .review-bg (grid-column: 1 / -1).
+   4. Add media query rules for your new classes at 768px and 600px: stack cards in one column on phones.
+   5. Check each page at 1400px, 1000px, 540px and 320px. */
