@@ -1,7 +1,3 @@
-/* TODO Milestone 7: the subpages share this stylesheet. Keep the same colors, fonts and grid so they match Home.
-   Subpages should not have the big hero banner, so don't reuse the hero section on them.
-   Put the styles for new subpage content at the end of this file (look for "BUILD HERE" at the bottom), and check each new page at 1400px, 1000px, 540px and 320px.
-   Your Milestone 6 fixes are already in this file (wider side columns, stacked menu, 44px phone links, hidden phone logo, wrapping footer). */
 :root{
   --green: rgba(51, 74, 59, 1);
   --cream: rgba(255, 249, 225, 1);
@@ -54,7 +50,6 @@ h1, h2, p {
   min-height: 100px;
 }
 
-
 .nav a{
   font-size: 18px;
   font-weight: 500;
@@ -66,6 +61,8 @@ h1, h2, p {
   font-size: 18px;
   font-weight: 500;
   color: var(--green);
+  display: block;
+  padding-top: 8px;
 }
 
 .hero-bg{
@@ -127,6 +124,8 @@ h1, h2, p {
   background-color: var(--cream);
   display: flex;
   flex-direction: column;
+  border: 3px solid var(--cream);
+  border-radius: 8px;
 }
 
 .strip {
@@ -166,11 +165,12 @@ h1, h2, p {
 }
 
 .games{
-  height: 240px;
+  flex: 1;
   background-color: var(--cream);
   display: flex;
   flex-direction: column;
   align-items: center;
+  color: var(--green);
 }
 .games h2 {
   font-size: 24px;
@@ -183,11 +183,12 @@ h1, h2, p {
   margin-top: 28px;
 }
 .relax{
- height: 240px;
+  flex: 1;
   background-color: var(--cream);
   display: flex;
   flex-direction: column;
   align-items: center;
+  color: var(--green);
 }
 .relax h2 {
   font-size: 24px;
@@ -206,6 +207,7 @@ h1, h2, p {
   display: flex;
   flex-direction: column;
   align-items: center;
+  color: var(--green);
 }
 .spend h2 {
   font-size: 24px;
@@ -217,7 +219,6 @@ h1, h2, p {
 .spend img {
   margin-top: 28px;
 }
-
 
 .review-bg {
 grid-column: 1 / -1;
@@ -233,6 +234,7 @@ background-color: var(--cream);
   text-align: center;
   font-size: 32px;
   font-weight: 700;
+  padding-right: 16px;
 }
 
 .review-box
@@ -325,7 +327,7 @@ background-color: var(--cream);
   }
 
   .reviews {
-    font-size: 28px;
+    font-size: 24px;
   }
 }
 @media (max-width: 768px) {
@@ -404,7 +406,6 @@ background-color: var(--cream);
     overflow-wrap: anywhere;
   }
 
-
   .left, .right{
     grid-column: 2 / 8;
     min-height: 0;
@@ -423,19 +424,6 @@ background-color: var(--cream);
   }
   
 }
-/* TODO Milestone 7: BUILD HERE. Styles for the subpages (booking, merch, reviews, games) go below this line.
-   1. Give each page's main content a grid spot: grid-column: 2 / 8; and grid-row: 2, 3 or 4.
-      The footer is locked to row 5 (row 6 and 7 on smaller screens), so keep subpage content in rows 2-4.
-   2. Make one shared "card" style (for plans, products, reviews and games) and reuse it on every page,
-      so the pages match. Reuse the --green and --cream colors and the Inter font.
-   3. Add a background for the content area the way Home uses .unwind-bg and .review-bg (grid-column: 1 / -1).
-   4. Add media query rules for your new classes at 768px and 600px: stack cards in one column on phones.
-   5. Check each page at 1400px, 1000px, 540px and 320px. */
-/* ===================== BOOKING PAGE STYLES =====================
-   Every FIX note sits right above the line or rule it's about. Fix them, then delete the note.
-   The three "(in booking.html)" fixes matter most, because they cause most of the layout mess.
-   Rules with no note above them are fine.
-   ================================================================ */
 html{
   scroll-behavior: smooth;
 }
@@ -460,8 +448,6 @@ html{
   font-size: 18px;
   margin-top: 16px;
 }
-/* FIX (in booking.html, line 49): this rule is right. In the HTML, the class is written ".plans_bkrnd" WITH a dot.
-   The dot only goes in CSS, where it means "this is a class". In the HTML it's just the name, so remove the dot. */
 .plans_bkrnd{
   grid-column: 1 / -1;
   grid-row: 3;
@@ -491,6 +477,11 @@ html{
   font-size: 18px;
   margin-top: 12px;
 }
+.subscribe img{
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
 .button{
   background: var(--green);
   color: var(--buttontext);
@@ -499,15 +490,12 @@ html{
   padding: 11px 16px;
   text-decoration: none;
   margin-top: auto;
-  /* FIX: two things here.
-     1. Add a NEW line, margin-top: auto. In a flex column, an "auto" top margin soaks up all the leftover space
-        above the button, which pushes it to the bottom of the card.
-     2. Change this line back to center. align-self is a different property. It centers the button left to right,
-        and "auto" lets it stretch full width. */
   align-self: center;
-  /* FIX: "backround" is missing a "g". A misspelled property name inside transition means nothing fades. */
   transition: background-color 0.2s;
+  display: inline-block;
 }
+.booking_instructions p { 
+  margin-bottom: 16px; }
 .button:hover{
   background-color: var(--cream);
   color: var(--green);
@@ -531,11 +519,9 @@ html{
   font-weight: 700;
   margin-bottom: 16px;
 }
-/* FIX: typo, missing an "r". The HTML class is booking_instructions. Fix it here and on the li rule below. */
 .booking_instructions{
   flex: 1;
 }
-/* FIX: same typo, booking_instuctions -> booking_instructions. */
 .booking_instructions li{
   font-size: 18px;
   margin-bottom: 8px;
@@ -548,7 +534,6 @@ details{
   color: var(--cream);
   margin-bottom: 12px;
 }
-/* OPTIONAL: cursor: pointer shows the hand when hovering a question. */
 summary{
   padding: 16px;
   font-weight: 600;
@@ -559,7 +544,6 @@ summary{
 details p{
   padding: 0 16px 16px;
 }
-/* FIX: this should be ".info img", not ".info". Right now it shrinks the whole row 4 wrapper to 200px instead of the image. */
 .info img{
   max-width: 200px;
   align-self: center;
@@ -589,10 +573,60 @@ details p{
     font-size: 28px;
   }
   .info h2{
-  /* FIX: "h2" isn't a size. Use a number like 28px. */
   font-size: 28px;    
   }
   .info img{
     align-self: center;
   }
 }
+.sign-up, .games, .relax, .spend, .review1, .review2, .subscribe, details{
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+
+}
+dialog{
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+  width:90%;
+  max-width: 400px;
+  background-color: var(--cream);
+  color: var(--green);
+  box-sizing: border-box;
+}
+dialog label{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font-weight: 600;
+}
+dialog::backdrop{
+  background-color: rgba(51, 74, 59, 0.6);
+}
+dialog form{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+dialog input{
+  padding: 11px;
+  font-size: 16px;
+  min-height: 44px;
+  font-family: inherit;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+dialog h2{
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+dialog p{
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
